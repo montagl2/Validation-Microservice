@@ -78,7 +78,7 @@ def validate():
         # iterate through required fields to check for missing or blank values
         missing_fields = []
         for field in required_fields:
-            if field not in record or str(record[field]).strip() == "":
+            if not validate_required(record.get(field), field)[0]:
                 missing_fields.append(field)
 
         # return validation failure if any required fields are missing
